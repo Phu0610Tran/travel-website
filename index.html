@@ -4,26 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Primary Meta Tags -->
-    <meta name="title" content="Nhật Ký Đà Lạt 3N2Đ Trọn Gói 2.73Tr/Người — Phú Trần Travels">
-    <meta name="description" content="Lịch trình du lịch Đà Lạt tự túc chi tiết từng giờ, săn mây Cầu Đất 4:00 sáng, nướng Xóm Lèo, chill Chênh Vênh & Miền Du Mục với ngân sách 2.73tr/người.">
-    <meta name="keywords" content="Phú Trần Travels, Du lịch Đà Lạt, Lịch trình Đà Lạt 3N2Đ, Săn mây Cầu Đất, An Mai Boutique, Pink Valley, Xóm Lèo, Chênh Vênh Coffee">
+    <meta name="title" content="Nhật Ký Đà Lạt 3N2Đ Thực Tế (26–28/07/2026) — Phú Trần Travels">
+    <meta name="description" content="Lịch trình du lịch Đà Lạt tự túc 3N2Đ thực tế từng giờ: Bánh căn Lệ, Pink Valley, Tiệm mì Yên, Xóm Lèo, Euro Garden, Tiệm cơm Hồi Nớ, Chênh Vênh, Tháp Vinaphone, Phở Atiso & Quán 0598. Kèm bản đồ 14 điểm & file Excel tải về.">
+    <meta name="keywords" content="Phú Trần Travels, Du lịch Đà Lạt thực tế, Lịch trình Đà Lạt 3N2Đ, An Mai Boutique, Pink Valley, Xóm Lèo, Euro Garden, Tiệm cơm Hồi Nớ, Atispho, Quán 0598">
     <meta name="author" content="Trần Trọng Phú">
 
     <!-- Open Graph / Facebook / Zalo Meta Tags -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dalat.tranphu.cyou/">
-    <meta property="og:title" content="🌲 CHUYẾN ĐI ĐÀ LẠT 3N2Đ TRỌN GÓI CHỈ 2.73TR/NGƯỜI ☁️">
-    <meta property="og:description" content="Lịch trình tự túc từng giờ, săn mây Đồi chè Cầu Đất, nướng Xóm Lèo, chill Chênh Vênh & Miền Du Mục. Bấm xem chi tiết & nhận sơ đồ chỉ đường!">
-    <meta property="og:image" content="images/1785856050183_2224797881829335097_2419330006741937226_ab2ac77dbd5a8fef56a13189b1406e96.jpg">
+    <meta property="og:title" content="🌲 REVIEW ĐÀ LẠT 3N2Đ THỰC TẾ (~2.93TR/NGƯỜI) — CÓ BẢN ĐỒ & FILE EXCEL ☁️">
+    <meta property="og:description" content="Chia sẻ trải nghiệm thật 100%: lịch trình từng giờ, kinh nghiệm tránh vỡ plan, bản đồ 14 tọa độ & bảng chi phí tải về.">
+    <meta property="og:image" content="images/thap-vinaphone-photobook.jpg">
 
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Nhật Ký Đà Lạt 3N2Đ Trọn Gói 2.73Tr/Người — Phú Trần Travels">
-    <meta name="twitter:description" content="Lịch trình tự túc từng giờ, săn mây Đồi chè Cầu Đất, nướng Xóm Lèo, chill Chênh Vênh.">
-    <meta name="twitter:image" content="images/1785856050183_2224797881829335097_2419330006741937226_ab2ac77dbd5a8fef56a13189b1406e96.jpg">
+    <meta name="twitter:title" content="Nhật Ký Đà Lạt 3N2Đ Thực Tế — Phú Trần Travels">
+    <meta name="twitter:description" content="Lịch trình Đà Lạt tự túc thực tế từng giờ, kinh nghiệm khách quan, bản đồ 14 điểm & file Excel dự toán.">
+    <meta name="twitter:image" content="images/thap-vinaphone-photobook.jpg">
 
-    <title>Phú Trần Travels - Nhật Ký Hành Trình Du Lịch Đà Lạt 3N2Đ</title>
-    <!-- Favicon Icon -->
+    <title>Phú Trần Travels - Nhật Ký Đà Lạt 3N2Đ Thực Tế</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="alternate icon" type="image/x-icon" href="favicon.svg">
 
@@ -38,20 +37,25 @@
             }
         })();
     </script>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet Interactive Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- Background Ambient Blobs -->
     <div class="travel-bg-grid"></div>
-    <div class="blob blob-pine"></div>
-    <div class="blob blob-amber"></div>
+    <div class="ambient-blobs" aria-hidden="true">
+        <div class="blob blob-pine"></div>
+        <div class="blob blob-amber"></div>
+    </div>
 
     <!-- Navigation Header -->
     <header id="travel-navbar" class="glass-header">
@@ -59,10 +63,17 @@
             <a href="#" class="brand-logo">
                 <i class="fa-solid fa-compass brand-icon"></i> PhúTrần<span>Travels</span>
             </a>
-            
-            <nav class="destination-nav" id="destination-nav">
+
+            <nav class="destination-nav" id="destination-nav" aria-label="Điểm đến">
                 <!-- Dynamic Destination Tabs rendered via JS -->
             </nav>
+
+            <div class="header-section-links" aria-label="Điều hướng nhanh">
+                <a href="#itinerary-section" class="quick-anchor">Lịch trình</a>
+                <a href="#tips-section" class="quick-anchor">Kinh nghiệm</a>
+                <a href="#budget-section" class="quick-anchor">Chi phí</a>
+                <a href="#gallery-section" class="quick-anchor">Album</a>
+            </div>
 
             <div class="header-actions">
                 <button id="theme-toggle" class="theme-toggle-btn" aria-label="Đổi giao diện Sáng/Tối">
@@ -72,15 +83,25 @@
         </div>
     </header>
 
+    <!-- Mobile Sticky Quick-Nav -->
+    <nav class="mobile-quick-nav" aria-label="Menu di động">
+        <a href="#itinerary-section" class="m-nav-item"><i class="fa-solid fa-calendar-day"></i><span>Lịch trình</span></a>
+        <a href="#itinerary-section" class="m-nav-item" data-open-map="true"><i class="fa-solid fa-map-location-dot"></i><span>Bản đồ</span></a>
+        <a href="#tips-section" class="m-nav-item"><i class="fa-solid fa-lightbulb"></i><span>Kinh nghiệm</span></a>
+        <a href="#budget-section" class="m-nav-item"><i class="fa-solid fa-wallet"></i><span>Chi phí</span></a>
+        <a href="#gallery-section" class="m-nav-item"><i class="fa-solid fa-images"></i><span>Album</span></a>
+        <a href="#share-section" class="m-nav-item"><i class="fa-solid fa-share-nodes"></i><span>Chia sẻ</span></a>
+    </nav>
+
     <main class="main-travel-wrapper">
-        <!-- Dynamic Personalized Invitation Banner (Trình tạo link rủ bạn đi cùng) -->
+        <!-- Dynamic Personalized Invitation Banner (?with=Name) -->
         <div id="personalized-banner" class="personalized-banner-wrapper container" style="display: none;">
             <div class="personalized-card glass-card">
                 <i class="fa-solid fa-envelope-open-text invite-icon"></i>
                 <div class="invite-content">
                     <span class="invite-subtitle">💌 LỜI MỜI DU LỊCH ĐẶC BIỆT</span>
                     <h3 id="personalized-text" class="invite-title">Đi Đà Lạt 3N2Đ với mình nhé! 🌲☁️</h3>
-                    <p>Khám phá lịch trình săn mây Cầu Đất, nướng Xóm Lèo & ngắm hoàng hôn đồi thông cực chill.</p>
+                    <p>Cùng xem lịch trình thực tế, kinh nghiệm tránh vỡ plan và bản đồ 14 điểm ăn chơi tại Đà Lạt.</p>
                 </div>
             </div>
         </div>
@@ -90,14 +111,21 @@
             <div class="container">
                 <div class="hero-card glass-card">
                     <div class="hero-badge-strip">
-                        <span class="active-badge"><i class="fa-solid fa-fire"></i> REVIEW VIRAL FB & TIKTOK</span>
+                        <span class="active-badge"><i class="fa-solid fa-circle-check"></i> REVIEW THỰC TẾ 100%</span>
                         <span class="dates-pill"><i class="fa-solid fa-calendar-days"></i> 26/07 - 28/07/2026</span>
+                        <span class="mode-pill"><i class="fa-solid fa-motorcycle"></i> Tự Túc 2 Người</span>
                     </div>
 
-                    <h1 class="hero-main-title">Hành Trình Khám Phá Đà Lạt <br><span class="highlight-text">3 Ngày 2 Đêm Thơ Mộng</span></h1>
+                    <h1 class="hero-main-title">Nhật Ký Đà Lạt <br><span class="highlight-text">3 Ngày 2 Đêm Thực Tế</span></h1>
                     <p class="hero-description">
-                        Lịch trình tự túc chi tiết theo từng khung giờ, săn mây Đồi chè Cầu Đất 4:00 sáng, thưởng thức nướng thung lũng Xóm Lèo, chill hoàng hôn Chênh Vênh & Miền Du Mục với tổng chi phí tối ưu <strong>2.730.000 đ / người</strong>.
+                        Chia sẻ góc nhìn khách quan cho những bạn chưa đi: bỏ những điểm quá sức trong kế hoạch mẫu để thay bằng trải nghiệm thật tại <strong>Pink Valley, Tiệm Mì Yên, Xóm Lèo, Euro Garden, Tiệm Cơm Hồi Nớ, Chênh Vênh, Tháp Vinaphone, Phở Atiso &amp; Quán 0598</strong>. Tổng chi thực tế <strong id="hero-total-text">5.867.000 đ</strong> (<strong id="hero-per-person-text">2.933.500 đ / người</strong>, hoặc chỉ <strong id="hero-core-text">~2.728.500 đ / người</strong> nếu không tính quà &amp; chụp Photobook).
                     </p>
+
+                    <div class="hero-cta-row">
+                        <a href="#itinerary-section" class="btn-viral btn-pine"><i class="fa-solid fa-route"></i> Xem Lịch Trình 3N2Đ</a>
+                        <a href="#itinerary-section" id="hero-open-map-btn" class="btn-viral btn-outline"><i class="fa-solid fa-map-pin"></i> Bản Đồ 14 Điểm</a>
+                        <a id="hero-excel-link" href="assets/Da-Lat-3N2D-Thuc-Te-2026.xlsx" download class="btn-viral btn-amber"><i class="fa-solid fa-file-excel"></i> Tải File Excel (.xlsx)</a>
+                    </div>
 
                     <!-- Key Stats Row -->
                     <div class="stats-row">
@@ -105,28 +133,28 @@
                             <i class="fa-solid fa-clock icon-green"></i>
                             <div class="stat-info">
                                 <strong>3N2Đ</strong>
-                                <span>Thời Gian Chuyến Đi</span>
+                                <span>Ở thêm đến 17h ngày 3</span>
                             </div>
                         </div>
                         <div class="stat-box">
                             <i class="fa-solid fa-route icon-gold"></i>
                             <div class="stat-info">
-                                <strong>~160 km</strong>
-                                <span>Tổng Quãng Đường</span>
+                                <strong id="stat-distance">~150 km</strong>
+                                <span>Xe máy tự túc 3 ngày</span>
                             </div>
                         </div>
                         <div class="stat-box">
                             <i class="fa-solid fa-wallet icon-cyan"></i>
                             <div class="stat-info">
-                                <strong>2.730.000 đ</strong>
-                                <span>Chi Phí / Người</span>
+                                <strong id="stat-cost-per-person">2.933.500 đ</strong>
+                                <span id="stat-cost-sub">Bình quân / người (đủ quà &amp; ảnh)</span>
                             </div>
                         </div>
                         <div class="stat-box">
                             <i class="fa-solid fa-bed icon-purple"></i>
                             <div class="stat-info">
                                 <strong>An Mai Boutique</strong>
-                                <span>11A Lữ Gia, P.9</span>
+                                <span>11A Lữ Gia, P.9, Đà Lạt</span>
                             </div>
                         </div>
                     </div>
@@ -134,71 +162,12 @@
             </div>
         </section>
 
-        <!-- VIRAL SHARE & RỦ BẠN ĐI CÙNG WIDGET -->
-        <section id="viral-tools-section" class="travel-section" style="padding-top: 0;">
-            <div class="container grid-viral-tools">
-                <!-- 1. Personalized Share Link Generator -->
-                <div class="viral-card glass-card">
-                    <h3><i class="fa-solid fa-user-plus icon-green"></i> Tạo Link Rủ Bạn Đi Cùng</h3>
-                    <p class="text-muted">Nhập tên bạn bè/người yêu để tạo link cá nhân hóa gửi qua Messenger/Zalo:</p>
-                    <div class="share-input-group">
-                        <input type="text" id="friend-name-input" placeholder="Ví dụ: Hoàng Lan, Tuấn, Trang..." aria-label="Tên bạn bè">
-                        <button id="btn-generate-link" class="btn-viral btn-pine"><i class="fa-solid fa-link"></i> Tạo & Copy Link</button>
-                    </div>
-                </div>
-
-                <!-- 2. One-Click Copy Review Caption for FB/TikTok -->
-                <div class="viral-card glass-card">
-                    <h3><i class="fa-solid fa-share-nodes icon-gold"></i> Chia Sẻ Bài Review Nhanh</h3>
-                    <p class="text-muted">Copy ngay đoạn tóm tắt bài review đã format kèm emoji để đăng Facebook / TikTok:</p>
-                    <button id="btn-copy-caption" class="btn-viral btn-amber btn-block"><i class="fa-solid fa-copy"></i> Sao Chép Caption Đăng Bài FB / TikTok</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- VIRAL TRAVEL RECEIPT CARD (Hóa đơn du lịch Đà Lạt Vintage) -->
-        <section id="receipt-section" class="travel-section" style="padding-top: 0;">
-            <div class="container">
-                <div class="receipt-wrapper glass-card">
-                    <div class="receipt-header">
-                        <div class="receipt-logo"><i class="fa-solid fa-plane-departure"></i> DALAT TRAVEL RECEIPT</div>
-                        <span class="receipt-stamp">VERIFIED 3N2Đ</span>
-                    </div>
-                    <div class="receipt-body">
-                        <div class="r-row"><span>HÀNH KHÁCH:</span> <strong>Trần Trọng Phú & Bạn Đồng Hành</strong></div>
-                        <div class="r-row"><span>ĐIỂM ĐẾN:</span> <strong>Đà Lạt (Lữ Gia, Cầu Đất, Vạn Thành, P.11, P.12)</strong></div>
-                        <div class="r-row"><span>THỜI GIAN:</span> <strong>3 Ngày 2 Đêm (26/07 - 28/07/2026)</strong></div>
-                        <hr class="r-divider">
-                        <div class="r-row"><span>Cố Định (Xe + Khách Sạn):</span> <span>2.517.000 đ</span></div>
-                        <div class="r-row"><span>Tự Túc Ngày 1 (Pink Valley, Xóm Lèo, BBQ):</span> <span>1.400.000 đ</span></div>
-                        <div class="r-row"><span>Tự Túc Ngày 2 (Săn mây Cầu Đất, Euro Garden, Chênh Vênh):</span> <span>690.000 đ</span></div>
-                        <div class="r-row"><span>Tự Túc Ngày 3 (Miền Du Mục, Bánh ướt lòng gà, Quà):</span> <span>1.080.000 đ</span></div>
-                        <hr class="r-divider">
-                        <div class="r-row r-total">
-                            <span>TỔNG CHUYẾN ĐI (2 NGƯỜI):</span>
-                            <span class="total-price">5.460.000 đ</span>
-                        </div>
-                        <div class="r-row r-subtotal">
-                            <span>ƯỚC TÍNH BÌNH QUÂN / NGƯỜI:</span>
-                            <span class="per-person-price">2.730.000 đ / người</span>
-                        </div>
-                    </div>
-                    <div class="receipt-footer">
-                        <div class="barcode-strip">
-                            <span>||| | ||||| || |||||| | ||| ||||||| |||</span>
-                            <small>CODE: DALAT-2026-TTP</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Itinerary Timeline Section -->
+        <!-- Itinerary Timeline & Interactive Map Section -->
         <section id="itinerary-section" class="travel-section">
             <div class="container">
                 <div class="section-title-wrapper">
-                    <h2><i class="fa-solid fa-map-location-dot"></i> Lịch Trình Chi Tiết Theo Ngày</h2>
-                    <p>Bấm chọn từng ngày để xem lịch trình các điểm đến và mở Google Maps chỉ đường</p>
+                    <h2><i class="fa-solid fa-map-location-dot"></i> Lịch Trình Thực Tế &amp; Bản Đồ 14 Điểm</h2>
+                    <p>Chọn từng ngày để xem khung giờ thực tế, lưu ý tránh vỡ plan hoặc mở Bản Đồ tương tác</p>
                 </div>
 
                 <!-- Day Selector Tabs -->
@@ -216,74 +185,143 @@
                         <span class="day-date">28/07 (Thứ Ba)</span>
                     </button>
                     <button class="day-tab-btn" data-day="maps">
-                        <span class="day-num"><i class="fa-solid fa-map"></i> SƠ ĐỒ</span>
-                        <span class="day-date">Xem Sơ Đồ Tuyến Đường</span>
+                        <span class="day-num"><i class="fa-solid fa-map"></i> BẢN ĐỒ</span>
+                        <span class="day-date">14 Tọa Độ Thực Tế</span>
                     </button>
                 </div>
 
-                <!-- Timeline Render Container -->
-                <div id="timeline-render-container" class="timeline-render-container">
-                    <!-- Dynamic timeline items rendered via JS -->
-                </div>
+                <!-- Dynamic Day Summary Header -->
+                <div id="day-summary-bar" class="day-summary-bar glass-card"></div>
+
+                <!-- Timeline / Interactive Map Container -->
+                <div id="timeline-render-container" class="timeline-render-container"></div>
             </div>
         </section>
 
-        <!-- Budget & Expense Section -->
-        <section id="budget-section" class="travel-section section-alt">
+        <!-- Real-Life Experience & Tips Section -->
+        <section id="tips-section" class="travel-section section-alt">
             <div class="container">
                 <div class="section-title-wrapper">
-                    <h2><i class="fa-solid fa-calculator"></i> Bảng Kinh Phí & Chi Phí Thực Tế</h2>
-                    <p>Phân bóc chi tiết khoản mục cố định & chi phí tự túc (Ước tính cho 2 người)</p>
+                    <h2><i class="fa-solid fa-lightbulb"></i> Kinh Nghiệm Thực Chiến Cho Người Chưa Đi</h2>
+                    <p>9 điều rút ra sau chuyến đi thực tế — những chỗ thay đổi so với lịch mẫu &amp; lý do đằng sau</p>
+                </div>
+                <div id="tips-grid" class="tips-grid"></div>
+            </div>
+        </section>
+
+        <!-- Budget, Expense Table & Travel Receipt Section -->
+        <section id="budget-section" class="travel-section">
+            <div class="container">
+                <div class="section-header-flex budget-header-bar">
+                    <div class="section-title-wrapper text-left" style="margin-bottom: 0;">
+                        <h2><i class="fa-solid fa-calculator"></i> Bảng Kinh Phí Thực Tế (2 Người)</h2>
+                        <p>Đồng bộ 100% với file Excel — tính tự động theo từng nhóm &amp; ghi rõ 4 khoản tham khảo ước tính</p>
+                    </div>
+                    <a id="budget-excel-link" href="assets/Da-Lat-3N2D-Thuc-Te-2026.xlsx" download class="btn-viral btn-pine">
+                        <i class="fa-solid fa-download"></i> Tải Excel Tự Dự Toán (.xlsx)
+                    </a>
                 </div>
 
                 <!-- Budget Overview Cards Grid -->
                 <div class="budget-summary-grid">
                     <div class="budget-summary-card glass-card">
-                        <span class="b-label">Tổng Chi Phí Chuyến Đi (2 Người)</span>
-                        <h3 class="b-value gradient-green">5.460.000 đ</h3>
-                        <p class="b-sub">Đã bao gồm toàn bộ xe, KS, ăn uống & vé tham quan</p>
+                        <span class="b-label">Tổng Chi Phí Thực Tế (2 Người)</span>
+                        <h3 class="b-value gradient-green" id="budget-total-2p">5.867.000 đ</h3>
+                        <p class="b-sub" id="budget-total-sub">Đã gồm xe, KS ở đến 17h ngày 3, ăn uống, vé &amp; quà</p>
                     </div>
                     <div class="budget-summary-card glass-card">
-                        <span class="b-label">Ước Tính Bình Quân / Người</span>
-                        <h3 class="b-value gradient-gold">2.730.000 đ</h3>
-                        <p class="b-sub">Chi phí trọn gói cho chuyến đi 3N2Đ thoải mái</p>
+                        <span class="b-label">Bình Quân Thực Tế / 1 Người</span>
+                        <h3 class="b-value gradient-gold" id="budget-per-person">2.933.500 đ</h3>
+                        <p class="b-sub" id="budget-core-sub">Nếu bỏ quà &amp; Photobook (~410k) chỉ còn ~2.728.500 đ/người</p>
                     </div>
                     <div class="budget-summary-card glass-card">
-                        <span class="b-label">Chi Phí Cố Định Đã Thanh Toán</span>
-                        <h3 class="b-value text-cyan">2.517.000 đ</h3>
-                        <p class="b-sub">Xe giường nằm khứ hồi (1.417k) + Khách sạn (1.1tr)</p>
+                        <span class="b-label">Cố Định Đã Đặt Trước (2 Người)</span>
+                        <h3 class="b-value text-cyan" id="budget-fixed-total">2.517.000 đ</h3>
+                        <p class="b-sub">Xe Đà Lạt Ơi (1.417k) + An Mai Boutique 2 đêm (1.100k)</p>
                     </div>
                 </div>
 
                 <!-- Expense Category Filter Buttons -->
                 <div class="expense-filters">
-                    <button class="expense-filter-btn active" data-filter="all"><i class="fa-solid fa-border-all"></i> Tất Cả Khoản Mục</button>
-                    <button class="expense-filter-btn" data-filter="fixed"><i class="fa-solid fa-lock"></i> Cố Định (Xe & KS)</button>
-                    <button class="expense-filter-btn" data-filter="food"><i class="fa-solid fa-utensils"></i> Ăn Uống & Cafe</button>
+                    <button class="expense-filter-btn active" data-filter="all"><i class="fa-solid fa-border-all"></i> Tất Cả (20)</button>
+                    <button class="expense-filter-btn" data-filter="fixed"><i class="fa-solid fa-lock"></i> Cố Định</button>
+                    <button class="expense-filter-btn" data-filter="transport"><i class="fa-solid fa-motorcycle"></i> Đi Lại &amp; Chung</button>
+                    <button class="expense-filter-btn" data-filter="food"><i class="fa-solid fa-utensils"></i> Ăn Uống &amp; Cafe</button>
                     <button class="expense-filter-btn" data-filter="sightseeing"><i class="fa-solid fa-ticket"></i> Vé Tham Quan</button>
-                    <button class="expense-filter-btn" data-filter="transport"><i class="fa-solid fa-motorcycle"></i> Đi Lai & Xăng Xe</button>
+                    <button class="expense-filter-btn" data-filter="optional"><i class="fa-solid fa-sliders"></i> Tùy Chọn &amp; Phụ Thu</button>
                 </div>
 
-                <!-- Expense Items Table / List -->
-                <div id="expense-list-container" class="expense-list-container glass-card">
-                    <!-- Dynamic expense items rendered via JS -->
+                <!-- Expense Items Table -->
+                <div id="expense-list-container" class="expense-list-container glass-card"></div>
+
+                <!-- Dynamic Dalat Travel Receipt Card -->
+                <div class="receipt-wrapper glass-card" style="margin-top: 40px;">
+                    <div class="receipt-header">
+                        <div class="receipt-logo"><i class="fa-solid fa-receipt"></i> DALAT TRAVEL RECEIPT</div>
+                        <span class="receipt-stamp">THỰC TẾ 3N2Đ</span>
+                    </div>
+                    <div class="receipt-body" id="receipt-body">
+                        <!-- Hydrated dynamically from data.js -->
+                    </div>
+                    <div class="receipt-footer">
+                        <div class="barcode-strip">
+                            <span>||| | ||||| || |||||| | ||| ||||||| |||</span>
+                            <small>CODE: DALAT-REAL-2026-TTP</small>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Media Photo & Video Gallery Section -->
-        <section id="gallery-section" class="travel-section">
+        <section id="gallery-section" class="travel-section section-alt">
             <div class="container">
                 <div class="section-header-flex">
-                    <div class="section-title-wrapper text-left">
-                        <h2><i class="fa-solid fa-camera-retro"></i> Album Hình Ảnh & Video Kỷ Niệm</h2>
-                        <p>41 hình ảnh & video thực tế chụp lại khoảnh khắc săn mây, ngắm thung lũng & ẩm thực Đà Lạt</p>
+                    <div class="section-title-wrapper text-left" style="margin-bottom: 20px;">
+                        <h2><i class="fa-solid fa-camera-retro"></i> Album Hình Ảnh &amp; Video Thực Tế</h2>
+                        <p id="gallery-subtitle">29 hình ảnh &amp; video thật 100% từ chuyến đi — không lấy ảnh minh họa trên mạng</p>
                     </div>
                 </div>
 
-                <!-- Gallery Masonry Grid -->
-                <div id="gallery-grid" class="gallery-grid">
-                    <!-- Dynamic images and videos rendered via JS -->
+                <!-- Gallery Filter Pills -->
+                <div class="gallery-filters" id="gallery-filters">
+                    <button class="gallery-filter-btn active" data-gfilter="all">Tất cả (29)</button>
+                    <button class="gallery-filter-btn" data-gfilter="day-1">Ngày 1</button>
+                    <button class="gallery-filter-btn" data-gfilter="day-2">Ngày 2</button>
+                    <button class="gallery-filter-btn" data-gfilter="day-3">Ngày 3</button>
+                    <button class="gallery-filter-btn" data-gfilter="tag-food">Ẩm thực</button>
+                    <button class="gallery-filter-btn" data-gfilter="tag-spot">Check-in</button>
+                    <button class="gallery-filter-btn" data-gfilter="tag-real">Khoảnh khắc thực tế</button>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div id="gallery-grid" class="gallery-grid"></div>
+            </div>
+        </section>
+
+        <!-- Viral Share & Invite Tools Section -->
+        <section id="share-section" class="travel-section">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <h2><i class="fa-solid fa-paper-plane"></i> Rủ Bạn Đồng Hành &amp; Chia Sẻ Lịch Trình</h2>
+                    <p>Gửi link cá nhân hóa cho bạn bè hoặc sao chép nhanh tóm tắt chuyến đi chuẩn số liệu</p>
+                </div>
+
+                <div class="grid-viral-tools">
+                    <div class="viral-card glass-card">
+                        <h3><i class="fa-solid fa-user-plus icon-green"></i> Tạo Link Rủ Bạn Đi Cùng</h3>
+                        <p class="text-muted">Nhập tên bạn bè/người yêu để tạo link mời cá nhân hóa gửi qua Messenger/Zalo:</p>
+                        <div class="share-input-group">
+                            <input type="text" id="friend-name-input" placeholder="Ví dụ: Hoàng Lan, Minh, Trang..." aria-label="Tên bạn bè">
+                            <button id="btn-generate-link" class="btn-viral btn-pine"><i class="fa-solid fa-link"></i> Tạo &amp; Copy Link</button>
+                        </div>
+                    </div>
+
+                    <div class="viral-card glass-card">
+                        <h3><i class="fa-solid fa-share-nodes icon-gold"></i> Chia Sẻ Tóm Tắt Thực Tế</h3>
+                        <p class="text-muted">Copy ngay bản tóm tắt lịch trình &amp; chi phí thực tế để đăng Facebook / TikTok / Zalo:</p>
+                        <button id="btn-copy-caption" class="btn-viral btn-amber btn-block"><i class="fa-solid fa-copy"></i> Sao Chép Caption Review Thực Tế</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -293,11 +331,12 @@
     <div id="lightbox-modal" class="lightbox-overlay" aria-hidden="true">
         <div class="lightbox-container">
             <button class="lightbox-close-btn" aria-label="Đóng hình ảnh"><i class="fa-solid fa-xmark"></i></button>
-            <div id="lightbox-media-wrapper" class="lightbox-media-wrapper">
-                <!-- Image or Video injected via JS -->
-            </div>
+            <button id="lightbox-prev" class="lightbox-nav-btn lightbox-prev" aria-label="Ảnh trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button id="lightbox-next" class="lightbox-nav-btn lightbox-next" aria-label="Ảnh tiếp theo"><i class="fa-solid fa-chevron-right"></i></button>
+            <div id="lightbox-media-wrapper" class="lightbox-media-wrapper"></div>
             <div class="lightbox-caption">
                 <p id="lightbox-caption-text"></p>
+                <span id="lightbox-counter" class="lightbox-counter"></span>
             </div>
         </div>
     </div>
@@ -313,7 +352,7 @@
     <!-- Footer -->
     <footer class="travel-footer">
         <div class="container footer-flex">
-            <p>&copy; 2026 Phú Trần Travels. Nhật ký hành trình du lịch tự túc.</p>
+            <p>&copy; 2026 Phú Trần Travels. Nhật ký hành trình Đà Lạt thực tế.</p>
             <div class="footer-links">
                 <span>Đà Lạt 2026</span> •
                 <span>Phan Thiết (Sắp ra mắt)</span> •
@@ -323,6 +362,7 @@
     </footer>
 
     <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
