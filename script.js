@@ -22,7 +22,141 @@ document.addEventListener('DOMContentLoaded', () => {
         return '';
     }
 
-    // --- 0. COMPUTE DYNAMIC BUDGET SUMMARY (SINGLE SOURCE OF TRUTH) ---
+    // --- 0. HANDCRAFTED POSTCARD SVG VIGNETTES (Matching day1.png Palette) ---
+    const STORY_SVGS = {
+        busArrive: `
+            <svg viewBox="0 0 240 150" class="story-svg" aria-hidden="true">
+                <rect width="240" height="150" fill="#FDE4CE"/>
+                <path d="M0 105 Q60 72 130 98 T240 88 L240 150 L0 150 Z" fill="#9BBF92"/>
+                <rect x="0" y="114" width="240" height="36" fill="#D9D0C1" stroke="#2D221B" stroke-width="2"/>
+                <rect x="26" y="48" width="136" height="68" rx="12" fill="#E89E54" stroke="#2D221B" stroke-width="2.5"/>
+                <rect x="34" y="56" width="120" height="26" rx="5" fill="#BEE0EC" stroke="#2D221B" stroke-width="2"/>
+                <line x1="74" y1="56" x2="74" y2="82" stroke="#2D221B" stroke-width="2"/>
+                <line x1="114" y1="56" x2="114" y2="82" stroke="#2D221B" stroke-width="2"/>
+                <circle cx="56" cy="116" r="12" fill="#46382E" stroke="#2D221B" stroke-width="2.5"/>
+                <circle cx="56" cy="116" r="5" fill="#F5CE82"/>
+                <circle cx="132" cy="116" r="12" fill="#46382E" stroke="#2D221B" stroke-width="2.5"/>
+                <circle cx="132" cy="116" r="5" fill="#F5CE82"/>
+                <rect x="180" y="68" width="32" height="46" rx="6" fill="#C87E52" stroke="#2D221B" stroke-width="2.5"/>
+                <path d="M190 68 V56 H202 V68" fill="none" stroke="#2D221B" stroke-width="2.5"/>
+                <circle cx="187" cy="117" r="4" fill="#2D221B"/>
+                <circle cx="205" cy="117" r="4" fill="#2D221B"/>
+            </svg>`,
+        shuttle: `
+            <svg viewBox="0 0 240 150" class="story-svg" aria-hidden="true">
+                <rect width="240" height="150" fill="#E4F1F6"/>
+                <circle cx="52" cy="34" r="16" fill="#F5CE82" stroke="#2D221B" stroke-width="2"/>
+                <path d="M0 104 Q70 70 150 96 T240 84 L240 150 L0 150 Z" fill="#8AB281"/>
+                <rect x="0" y="116" width="240" height="34" fill="#C9BFA9" stroke="#2D221B" stroke-width="2"/>
+                <path d="M46 66 H166 L186 88 V114 H46 Z" fill="#FFFBF2" stroke="#2D221B" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="54" y="72" width="32" height="20" rx="3" fill="#9BC8DC" stroke="#2D221B" stroke-width="2"/>
+                <rect x="92" y="72" width="34" height="20" rx="3" fill="#9BC8DC" stroke="#2D221B" stroke-width="2"/>
+                <polygon points="134,72 162,72 174,92 134,92" fill="#9BC8DC" stroke="#2D221B" stroke-width="2"/>
+                <rect x="46" y="96" width="140" height="8" fill="#3E6B48"/>
+                <circle cx="76" cy="116" r="11" fill="#2D221B"/>
+                <circle cx="76" cy="116" r="4.5" fill="#FAF3E6"/>
+                <circle cx="158" cy="116" r="11" fill="#2D221B"/>
+                <circle cx="158" cy="116" r="4.5" fill="#FAF3E6"/>
+            </svg>`,
+        restRoom: `
+            <svg viewBox="0 0 240 150" class="story-svg" aria-hidden="true">
+                <rect width="240" height="150" fill="#F6E9D7"/>
+                <rect x="0" y="108" width="240" height="42" fill="#D5B895" stroke="#2D221B" stroke-width="2"/>
+                <rect x="132" y="24" width="64" height="54" rx="6" fill="#C4DFEC" stroke="#2D221B" stroke-width="2.5"/>
+                <line x1="164" y1="24" x2="164" y2="78" stroke="#2D221B" stroke-width="2"/>
+                <line x1="132" y1="51" x2="196" y2="51" stroke="#2D221B" stroke-width="2"/>
+                <rect x="30" y="70" width="118" height="44" rx="8" fill="#FFFBF2" stroke="#2D221B" stroke-width="2.5"/>
+                <rect x="30" y="54" width="14" height="68" rx="4" fill="#A66D49" stroke="#2D221B" stroke-width="2.5"/>
+                <rect x="136" y="80" width="12" height="42" rx="4" fill="#A66D49" stroke="#2D221B" stroke-width="2.5"/>
+                <rect x="48" y="64" width="30" height="14" rx="6" fill="#F5CE82" stroke="#2D221B" stroke-width="2"/>
+                <path d="M44 82 H136 V106 H44 Z" fill="#E89D86" stroke="#2D221B" stroke-width="2"/>
+                <text x="164" y="108" font-size="16" font-weight="800" fill="#3E6B48" font-family="sans-serif">Zzz</text>
+            </svg>`,
+        nightRest: `
+            <svg viewBox="0 0 240 150" class="story-svg" aria-hidden="true">
+                <rect width="240" height="150" fill="#3D4C63"/>
+                <circle cx="186" cy="36" r="16" fill="#F5CE82"/>
+                <circle cx="192" cy="32" r="14" fill="#3D4C63"/>
+                <circle cx="48" cy="28" r="2.5" fill="#FFFBF2"/>
+                <circle cx="96" cy="22" r="2" fill="#FFFBF2"/>
+                <circle cx="136" cy="38" r="2.5" fill="#FFFBF2"/>
+                <path d="M0 105 Q70 78 140 98 T240 90 L240 150 L0 150 Z" fill="#2B4E35"/>
+                <rect x="46" y="74" width="108" height="58" rx="6" fill="#FAF3E6" stroke="#2D221B" stroke-width="2.5"/>
+                <polygon points="36,76 100,42 164,76" fill="#C85A32" stroke="#2D221B" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="66" y="92" width="28" height="24" rx="4" fill="#F5CE82" stroke="#2D221B" stroke-width="2"/>
+                <rect x="112" y="90" width="24" height="42" rx="3" fill="#A66D49" stroke="#2D221B" stroke-width="2"/>
+            </svg>`,
+        mountainRide: `
+            <svg viewBox="0 0 240 150" class="story-svg" aria-hidden="true">
+                <rect width="240" height="150" fill="#FCE3C4"/>
+                <circle cx="178" cy="44" r="20" fill="#F4A261" stroke="#2D221B" stroke-width="2"/>
+                <path d="M0 100 L65 54 L130 96 L185 62 L240 102 L240 150 L0 150 Z" fill="#77A16E" stroke="#2D221B" stroke-width="2"/>
+                <path d="M0 116 Q120 96 240 116 L240 150 L0 150 Z" fill="#3E6B48"/>
+                <path d="M20 148 Q115 112 220 132" fill="none" stroke="#FAF3E6" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="102" cy="116" r="10" fill="none" stroke="#2D221B" stroke-width="3"/>
+                <circle cx="138" cy="116" r="10" fill="none" stroke="#2D221B" stroke-width="3"/>
+                <path d="M102 116 L116 98 H132 L138 116" fill="none" stroke="#C85A32" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="118" cy="84" r="7" fill="#F5CE82" stroke="#2D221B" stroke-width="2"/>
+            </svg>`,
+        localDinner: `
+            <svg viewBox="0 0 240 150" class="story-svg" aria-hidden="true">
+                <rect width="240" height="150" fill="#FBECE6"/>
+                <rect x="0" y="96" width="240" height="54" fill="#D4A373" stroke="#2D221B" stroke-width="2"/>
+                <ellipse cx="120" cy="108" rx="64" ry="14" fill="#FFFBF2" stroke="#2D221B" stroke-width="2.5"/>
+                <path d="M72 78 C72 108 168 108 168 78 Z" fill="#C85A32" stroke="#2D221B" stroke-width="2.5"/>
+                <ellipse cx="120" cy="78" rx="48" ry="11" fill="#F5CE82" stroke="#2D221B" stroke-width="2.5"/>
+                <circle cx="108" cy="77" r="7" fill="#3E6B48"/>
+                <circle cx="132" cy="78" r="6" fill="#C85A32"/>
+                <path d="M96 54 Q92 42 100 32" fill="none" stroke="#635347" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M120 50 Q116 36 124 26" fill="none" stroke="#635347" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M144 54 Q140 42 148 32" fill="none" stroke="#635347" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="146" y1="62" x2="186" y2="48" stroke="#2D221B" stroke-width="3" stroke-linecap="round"/>
+                <line x1="148" y1="68" x2="188" y2="58" stroke="#2D221B" stroke-width="3" stroke-linecap="round"/>
+            </svg>`,
+        checkout: `
+            <svg viewBox="0 0 240 150" class="story-svg" aria-hidden="true">
+                <rect width="240" height="150" fill="#FAF3E6"/>
+                <rect x="0" y="92" width="240" height="58" fill="#B88762" stroke="#2D221B" stroke-width="2.5"/>
+                <circle cx="80" cy="54" r="14" fill="#F4C4B4" stroke="#2D221B" stroke-width="2.5"/>
+                <path d="M56 92 C56 72 104 72 104 92 Z" fill="#3E6B48" stroke="#2D221B" stroke-width="2.5"/>
+                <circle cx="160" cy="50" r="20" fill="#FFFBF2" stroke="#2D221B" stroke-width="2.5"/>
+                <line x1="160" y1="50" x2="160" y2="38" stroke="#C85A32" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="160" y1="50" x2="171" y2="54" stroke="#2D221B" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="132" y="80" width="46" height="12" rx="4" fill="#F5CE82" stroke="#2D221B" stroke-width="2"/>
+                <text x="155" y="119" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFBF2" font-family="sans-serif">17:00 OUT</text>
+            </svg>`,
+        returnBike: `
+            <svg viewBox="0 0 240 150" class="story-svg" aria-hidden="true">
+                <rect width="240" height="150" fill="#E8F2F7"/>
+                <rect x="118" y="34" width="88" height="84" rx="6" fill="#FFFBF2" stroke="#2D221B" stroke-width="2.5"/>
+                <rect x="136" y="24" width="52" height="18" rx="4" fill="#3E6B48" stroke="#2D221B" stroke-width="2"/>
+                <text x="162" y="37" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFBF2" font-family="sans-serif">HOTEL</text>
+                <rect x="134" y="54" width="22" height="20" rx="3" fill="#BEE0EC" stroke="#2D221B" stroke-width="2"/>
+                <rect x="168" y="54" width="22" height="20" rx="3" fill="#BEE0EC" stroke="#2D221B" stroke-width="2"/>
+                <rect x="150" y="86" width="24" height="32" fill="#D4A373" stroke="#2D221B" stroke-width="2"/>
+                <rect x="0" y="118" width="240" height="32" fill="#C9BFA9" stroke="#2D221B" stroke-width="2"/>
+                <circle cx="54" cy="116" r="12" fill="none" stroke="#2D221B" stroke-width="3"/>
+                <circle cx="96" cy="116" r="12" fill="none" stroke="#2D221B" stroke-width="3"/>
+                <path d="M54 116 L70 92 H92 L96 116" fill="none" stroke="#C85A32" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="90" cy="82" r="5" fill="#F5CE82" stroke="#2D221B" stroke-width="2"/>
+            </svg>`,
+        nightBus: `
+            <svg viewBox="0 0 240 150" class="story-svg" aria-hidden="true">
+                <rect width="240" height="150" fill="#2E3F54"/>
+                <circle cx="48" cy="34" r="14" fill="#F5CE82"/>
+                <circle cx="120" cy="24" r="2" fill="#FFFBF2"/>
+                <circle cx="182" cy="32" r="2.5" fill="#FFFBF2"/>
+                <path d="M0 98 Q65 68 140 94 T240 82 L240 150 L0 150 Z" fill="#2B4E35"/>
+                <rect x="0" y="114" width="240" height="36" fill="#46382E" stroke="#2D221B" stroke-width="2"/>
+                <rect x="52" y="52" width="136" height="64" rx="12" fill="#F5CE82" stroke="#2D221B" stroke-width="2.5"/>
+                <rect x="62" y="60" width="116" height="24" rx="4" fill="#FFFBF2" stroke="#2D221B" stroke-width="2"/>
+                <circle cx="80" cy="116" r="11" fill="#2D221B" stroke="#FFFBF2" stroke-width="2"/>
+                <circle cx="160" cy="116" r="11" fill="#2D221B" stroke="#FFFBF2" stroke-width="2"/>
+                <circle cx="184" cy="98" r="5" fill="#C85A32"/>
+            </svg>`
+    };
+
+    // --- 1. COMPUTE DYNAMIC BUDGET SUMMARY (SINGLE SOURCE OF TRUTH) ---
     function computeBudgetSummary(expenses, peopleCount = 2) {
         const totals = {
             all: 0,
@@ -56,7 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const summary = computeBudgetSummary(dalatData.expenses, dalatData.peopleCount || 2);
 
-    // Hydrate Hero & Budget Summary Cards
     const setElText = (id, txt) => {
         const el = document.getElementById(id);
         if (el) el.textContent = txt;
@@ -107,35 +240,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // --- 1. THEME ENGINE ---
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeIcon = themeToggleBtn ? themeToggleBtn.querySelector('i') : null;
-    const htmlEl = document.documentElement;
-
-    function syncThemeUI() {
-        const isLight = htmlEl.classList.contains('light-theme');
-        if (themeIcon) {
-            themeIcon.className = isLight ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-        }
-    }
-
-    syncThemeUI();
-
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-            if (htmlEl.classList.contains('light-theme')) {
-                htmlEl.classList.remove('light-theme');
-                htmlEl.classList.add('dark-theme');
-                localStorage.setItem('travel_theme', 'dark');
-            } else {
-                htmlEl.classList.remove('dark-theme');
-                htmlEl.classList.add('light-theme');
-                localStorage.setItem('travel_theme', 'light');
-            }
-            syncThemeUI();
-        });
-    }
-
     // --- 2. PERSONALIZED INVITATION URL PARSER (?with=Name) ---
     const urlParams = new URLSearchParams(window.location.search);
     const friendName = urlParams.get('with');
@@ -182,7 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 `💰 Tổng chi thực tế: ${formatVnd(summary.all)} / 2 người (~${formatVnd(summary.perPerson)} / người).`,
                 `💡 Nếu cắt Photobook & quà (${formatVnd(summary.optionalCut)}) chỉ còn ~${formatVnd(summary.corePerPerson)} / người!`,
                 ``,
-                `🔗 Xem bản đồ 14 tọa độ & tải file Excel dự toán tại: https://dalat.tranphu.cyou`
+                `🔗 Xem Storyboard 14 tọa độ & tải file Excel dự toán tại: https://dalat.tranphu.cyou`
             ].join('\n');
 
             navigator.clipboard.writeText(reviewCaption)
@@ -209,10 +313,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- 5. DAY TIMELINE & INTERACTIVE LEAFLET MAP ---
+    // --- 5. ITINERARY: STORYBOARD OVERVIEW, DETAIL MODAL, LIST VIEW & LEAFLET MAP ---
     const timelineContainer = document.getElementById('timeline-render-container');
     const daySummaryBar = document.getElementById('day-summary-bar');
     const dayTabBtns = document.querySelectorAll('.day-tab-btn');
+    const viewToggleWrap = document.getElementById('itinerary-view-toggle');
+    const viewToggleBtns = document.querySelectorAll('.view-toggle-btn');
+
+    let currentDayKey = '1';
+    let currentViewMode = 'storyboard'; // 'storyboard' | 'list'
 
     const TYPE_META = {
         transport: { label: 'Di chuyển', icon: 'fa-motorcycle' },
@@ -223,12 +332,165 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const DAY_COLORS = {
-        all: '#a78bfa',
-        1: '#52b788',
-        2: '#d4a373',
-        3: '#06b6d4'
+        all: '#8F79A6',
+        1: '#3E6B48',
+        2: '#C85A32',
+        3: '#2E7D9B'
     };
 
+    // --- STOP DETAIL MODAL LOGIC ---
+    const stopModal = document.getElementById('stop-detail-modal');
+    const stopModalClose = document.getElementById('stop-modal-close');
+    const stopModalMedia = document.getElementById('stop-modal-media');
+    const stopModalThumbs = document.getElementById('stop-modal-thumbs');
+    const stopModalBadges = document.getElementById('stop-modal-badges');
+    const stopModalTitle = document.getElementById('stop-modal-title');
+    const stopModalLocation = document.getElementById('stop-modal-location');
+    const stopModalNotes = document.getElementById('stop-modal-notes');
+    const stopModalTip = document.getElementById('stop-modal-tip');
+    const stopModalMapSlot = document.getElementById('stop-modal-map-slot');
+    const stopModalPrev = document.getElementById('stop-modal-prev');
+    const stopModalNext = document.getElementById('stop-modal-next');
+
+    let modalDayNum = 1;
+    let modalEventIdx = 0;
+
+    function setModalMainVisual(src, isVideo, altText, svgKey) {
+        if (!stopModalMedia) return;
+        if (isVideo) {
+            stopModalMedia.innerHTML = `<video src="${src}" controls autoplay playsinline></video>`;
+        } else if (src) {
+            stopModalMedia.innerHTML = `<img src="${src}" alt="${altText}">`;
+        } else if (svgKey && STORY_SVGS[svgKey]) {
+            stopModalMedia.innerHTML = `<div class="stop-modal-svg-wrap">${STORY_SVGS[svgKey]}</div>`;
+        } else {
+            stopModalMedia.innerHTML = '';
+        }
+    }
+
+    function renderStopModalContent() {
+        const dayObj = dalatData.days[modalDayNum - 1];
+        if (!dayObj) return;
+        const evt = dayObj.events[modalEventIdx];
+        if (!evt) return;
+
+        const meta = TYPE_META[evt.type] || TYPE_META.info;
+
+        // Visual + extra thumbnails
+        if (evt.videoThumb) {
+            setModalMainVisual(evt.videoThumb, true, evt.title);
+        } else if (evt.thumb) {
+            setModalMainVisual(evt.thumb, false, evt.title);
+        } else {
+            setModalMainVisual(null, false, evt.title, evt.svgScene);
+        }
+
+        if (stopModalThumbs) {
+            const galleryPool = [];
+            if (evt.thumb) galleryPool.push(evt.thumb);
+            if (Array.isArray(evt.extraImages)) {
+                evt.extraImages.forEach(img => galleryPool.push(img));
+            }
+            if (galleryPool.length > 1) {
+                stopModalThumbs.style.display = 'flex';
+                stopModalThumbs.innerHTML = galleryPool.map((imgUrl, idx) => `
+                    <button type="button" class="stop-thumb-btn ${idx === 0 ? 'active' : ''}" data-thumb-src="${imgUrl}" aria-label="Xem ảnh ${idx + 1}">
+                        <img src="${imgUrl}" alt="${evt.shortTitle} ${idx + 1}">
+                    </button>
+                `).join('');
+                stopModalThumbs.querySelectorAll('.stop-thumb-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        stopModalThumbs.querySelectorAll('.stop-thumb-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        setModalMainVisual(btn.getAttribute('data-thumb-src'), false, evt.title);
+                    });
+                });
+            } else {
+                stopModalThumbs.style.display = 'none';
+                stopModalThumbs.innerHTML = '';
+            }
+        }
+
+        if (stopModalBadges) {
+            const costBadge = evt.cost
+                ? `<span class="node-cost-pill"><i class="fa-solid fa-coins"></i> ${formatVnd(evt.cost)}</span>`
+                : '';
+            stopModalBadges.innerHTML = `
+                <span class="node-time"><i class="fa-regular fa-clock"></i> ${evt.time}</span>
+                <span class="stop-step-pill">Ngày ${modalDayNum} • Chặng ${modalEventIdx + 1}/${dayObj.events.length}</span>
+                <span class="node-tag tag-${evt.type || 'info'}"><i class="fa-solid ${meta.icon}"></i> ${meta.label}</span>
+                ${costBadge}
+            `;
+        }
+
+        if (stopModalTitle) stopModalTitle.textContent = evt.title;
+        if (stopModalLocation) stopModalLocation.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${evt.location}`;
+        if (stopModalNotes) stopModalNotes.textContent = evt.notes;
+
+        if (stopModalTip) {
+            if (evt.tip) {
+                stopModalTip.style.display = 'flex';
+                stopModalTip.innerHTML = `<i class="fa-solid fa-lightbulb"></i> <span>${evt.tip}</span>`;
+            } else {
+                stopModalTip.style.display = 'none';
+                stopModalTip.innerHTML = '';
+            }
+        }
+
+        if (stopModalMapSlot) {
+            const mapHref = getPlaceMapHref(evt);
+            stopModalMapSlot.innerHTML = mapHref
+                ? `<a href="${mapHref}" target="_blank" rel="noopener" class="btn-postcard btn-honey btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Chỉ Đường Google Maps</a>`
+                : '';
+        }
+
+        if (stopModalPrev) stopModalPrev.disabled = modalEventIdx === 0;
+        if (stopModalNext) stopModalNext.disabled = modalEventIdx === dayObj.events.length - 1;
+    }
+
+    function openStopModal(dayNum, eventIdx) {
+        if (!stopModal) return;
+        modalDayNum = dayNum;
+        modalEventIdx = eventIdx;
+        renderStopModalContent();
+        stopModal.classList.add('active');
+        stopModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeStopModal() {
+        if (!stopModal) return;
+        stopModal.classList.remove('active');
+        stopModal.setAttribute('aria-hidden', 'true');
+        if (stopModalMedia) stopModalMedia.innerHTML = '';
+        document.body.style.overflow = '';
+    }
+
+    if (stopModalClose) stopModalClose.addEventListener('click', closeStopModal);
+    if (stopModal) {
+        stopModal.addEventListener('click', (e) => {
+            if (e.target === stopModal) closeStopModal();
+        });
+    }
+    if (stopModalPrev) {
+        stopModalPrev.addEventListener('click', () => {
+            if (modalEventIdx > 0) {
+                modalEventIdx -= 1;
+                renderStopModalContent();
+            }
+        });
+    }
+    if (stopModalNext) {
+        stopModalNext.addEventListener('click', () => {
+            const dayObj = dalatData.days[modalDayNum - 1];
+            if (dayObj && modalEventIdx < dayObj.events.length - 1) {
+                modalEventIdx += 1;
+                renderStopModalContent();
+            }
+        });
+    }
+
+    // --- LEAFLET INTERACTIVE MAP ---
     let activeLeafletMap = null;
     let mapLayerGroup = null;
     let markerRegistry = {};
@@ -252,7 +514,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ? places
             : places.filter(p => p.day === 'all' || String(p.day) === String(dayFilter));
 
-        // Draw route polylines per day
         const daysToDraw = dayFilter === 'all' ? [1, 2, 3] : [Number(dayFilter)];
         const hotel = places.find(p => p.id === 'an-mai');
 
@@ -264,16 +525,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 : dayStops.map(p => [p.lat, p.lng]);
 
             L.polyline(coords, {
-                color: DAY_COLORS[dNum] || '#52b788',
-                weight: 3,
-                opacity: 0.72,
-                dashArray: '7, 7'
+                color: DAY_COLORS[dNum] || '#3E6B48',
+                weight: 3.5,
+                opacity: 0.8,
+                dashArray: '8, 7'
             }).addTo(mapLayerGroup);
         });
 
         const bounds = [];
         filteredPlaces.forEach(place => {
-            const color = DAY_COLORS[place.day] || '#a78bfa';
+            const color = DAY_COLORS[place.day] || '#8F79A6';
             const icon = L.divIcon({
                 className: 'custom-map-pin-wrapper',
                 html: `<div class="custom-map-pin" style="background:${color};">${place.order}</div>`,
@@ -309,20 +570,19 @@ document.addEventListener('DOMContentLoaded', () => {
             activeLeafletMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
         }
 
-        // Render clickable place directory below/next to map
         const listEl = document.getElementById('map-places-list');
         if (listEl) {
             listEl.innerHTML = filteredPlaces.map(place => {
-                const color = DAY_COLORS[place.day] || '#a78bfa';
+                const color = DAY_COLORS[place.day] || '#8F79A6';
                 const dayLabel = place.day === 'all' ? 'Cả 3 ngày' : `Ngày ${place.day}`;
                 const mapHref = getPlaceMapHref(place);
                 return `
-                    <div class="map-place-card glass-card" data-place-id="${place.id}">
+                    <div class="map-place-card postcard-box" data-place-id="${place.id}">
                         <div class="map-place-pin" style="background:${color};">${place.order}</div>
                         <div class="map-place-info">
                             <div class="map-place-meta">
                                 <span class="map-place-day">${dayLabel}</span>
-                                <span class="map-place-cat">${place.category}</span>
+                                <span class="map-place-cat">• ${place.category}</span>
                             </div>
                             <h4>${place.name}</h4>
                             <p class="map-place-addr">${place.address}</p>
@@ -381,7 +641,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span><i class="fa-solid fa-star" style="color:${DAY_COLORS.all}"></i> An Mai Boutique (Trung tâm xuất phát)</span>
                     </div>
                 </div>
-                <div class="map-frame glass-card">
+                <div class="map-frame postcard-box">
                     <div id="dalat-leaflet-map" class="dalat-leaflet-map"></div>
                 </div>
                 <div id="map-places-list" class="map-places-grid"></div>
@@ -418,17 +678,162 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function renderDayTimeline(dayKey) {
-        if (!timelineContainer || !dalatData) return;
+    // --- STORYBOARD OVERVIEW RENDERER (Inspired by day1.png) ---
+    function renderDayStoryboard(dayNum) {
+        const dayData = dalatData.days[dayNum - 1];
+        if (!dayData) return;
 
-        if (dayKey === 'maps') {
+        const cardsHtml = dayData.events.map((evt, idx) => {
+            const meta = TYPE_META[evt.type] || TYPE_META.info;
+            let mediaInner = '';
+            if (evt.thumb) {
+                mediaInner = `<img src="${evt.thumb}" alt="${evt.shortTitle}" loading="lazy">`;
+            } else if (evt.videoThumb) {
+                mediaInner = `
+                    <video src="${evt.videoThumb}" muted playsinline preload="metadata"></video>
+                    <span class="story-video-tag"><i class="fa-solid fa-play"></i></span>
+                `;
+            } else if (evt.svgScene && STORY_SVGS[evt.svgScene]) {
+                mediaInner = STORY_SVGS[evt.svgScene];
+            }
+
+            const costBadge = evt.cost
+                ? `<span class="story-cost-chip">${Math.round(evt.cost / 1000)}k</span>`
+                : `<span class="story-step-num">#${idx + 1}</span>`;
+
+            const tipIcon = evt.tip
+                ? `<span class="story-tip-dot" title="Có lưu ý thực tế"><i class="fa-solid fa-triangle-exclamation"></i></span>`
+                : '';
+
+            return `
+                <article class="story-card type-${evt.type || 'info'}" data-day="${dayNum}" data-idx="${idx}" tabindex="0" role="button" aria-label="Xem chi tiết ${evt.shortTitle}">
+                    <div class="story-time-pill">
+                        <span>${evt.time}</span>
+                        <i class="fa-solid ${meta.icon}"></i>
+                    </div>
+                    <h4 class="story-card-title">${evt.shortTitle}</h4>
+                    <div class="story-media-box">${mediaInner}</div>
+                    <p class="story-card-desc">${evt.shortDesc}</p>
+                    <div class="story-card-foot">
+                        <div class="story-foot-left">${costBadge}${tipIcon}</div>
+                        <span class="story-detail-cue">Chi tiết <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </div>
+                    <span class="story-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                </article>
+            `;
+        }).join('');
+
+        timelineContainer.innerHTML = `
+            <div class="storyboard-board">
+                <svg class="storyboard-backdrop-hills" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0,180 Q240,90 520,160 T1000,130 T1200,170 L1200,260 L0,260 Z" fill="#C7DBBD" opacity="0.55"></path>
+                    <path d="M0,210 Q320,135 660,195 T1200,175 L1200,260 L0,260 Z" fill="#9BBF92" opacity="0.7"></path>
+                </svg>
+
+                <div class="storyboard-ribbon-wrap">
+                    <div class="storyboard-ribbon">
+                        <span>• ${dayData.ribbonTitle} •</span>
+                    </div>
+                    <p class="storyboard-hint"><i class="fa-solid fa-hand-pointer"></i> Bấm vào bất kỳ ô nào để xem ảnh lớn, lưu ý thực tế &amp; mở Google Maps</p>
+                </div>
+
+                <div class="storyboard-grid">
+                    ${cardsHtml}
+                </div>
+
+                <div class="storyboard-footer-note">
+                    ${dayData.footerNote}
+                </div>
+            </div>
+        `;
+
+        timelineContainer.querySelectorAll('.story-card').forEach(card => {
+            const triggerOpen = () => {
+                const d = Number(card.getAttribute('data-day'));
+                const i = Number(card.getAttribute('data-idx'));
+                openStopModal(d, i);
+            };
+            card.addEventListener('click', triggerOpen);
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerOpen();
+                }
+            });
+        });
+    }
+
+    // --- LIST VIEW RENDERER ---
+    function renderDayList(dayNum) {
+        const dayData = dalatData.days[dayNum - 1];
+        if (!dayData) return;
+
+        let html = `<div class="day-timeline-wrapper">`;
+        dayData.events.forEach((evt, idx) => {
+            const meta = TYPE_META[evt.type] || TYPE_META.info;
+            const mapHref = getPlaceMapHref(evt);
+            const mapBtnHTML = mapHref
+                ? `<a href="${mapHref}" target="_blank" rel="noopener" class="btn-map-link">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Chỉ Đường Google Maps
+                   </a>`
+                : '';
+            const costPillHTML = evt.cost
+                ? `<span class="node-cost-pill"><i class="fa-solid fa-coins"></i> ${formatVnd(evt.cost)}</span>`
+                : '';
+            const tipHTML = evt.tip
+                ? `<div class="node-tip-callout"><i class="fa-solid fa-lightbulb"></i> <span>${evt.tip}</span></div>`
+                : '';
+
+            html += `
+                <div class="timeline-node type-${evt.type || 'info'}">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card postcard-box">
+                        <div class="node-header">
+                            <span class="node-time"><i class="fa-regular fa-clock"></i> ${evt.time}</span>
+                            <div class="node-header-right">
+                                ${costPillHTML}
+                                <span class="node-tag tag-${evt.type || 'info'}"><i class="fa-solid ${meta.icon}"></i> ${meta.label}</span>
+                            </div>
+                        </div>
+                        <h3 class="node-title">${evt.title}</h3>
+                        <div class="node-location"><i class="fa-solid fa-location-dot"></i> ${evt.location}</div>
+                        <p class="node-notes">${evt.notes}</p>
+                        ${tipHTML}
+                        <div class="list-card-actions">
+                            ${mapBtnHTML}
+                            <button type="button" class="btn-map-link btn-open-modal-inline" data-day="${dayNum}" data-idx="${idx}">
+                                <i class="fa-regular fa-image"></i> Xem Bưu Thiếp Chặng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        timelineContainer.innerHTML = html;
+
+        timelineContainer.querySelectorAll('.btn-open-modal-inline').forEach(btn => {
+            btn.addEventListener('click', () => {
+                openStopModal(Number(btn.getAttribute('data-day')), Number(btn.getAttribute('data-idx')));
+            });
+        });
+    }
+
+    function renderDayView(dayKey) {
+        if (!timelineContainer || !dalatData) return;
+        currentDayKey = String(dayKey);
+
+        if (currentDayKey === 'maps') {
+            if (viewToggleWrap) viewToggleWrap.style.display = 'none';
+            timelineContainer.classList.remove('wide-list');
             renderInteractiveMap();
             return;
         }
 
+        if (viewToggleWrap) viewToggleWrap.style.display = 'inline-flex';
         destroyMapIfNeeded();
 
-        const dayNum = parseInt(dayKey, 10);
+        const dayNum = parseInt(currentDayKey, 10);
         const dayData = dalatData.days[dayNum - 1];
         if (!dayData) return;
 
@@ -449,56 +854,31 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
         }
 
-        let html = `<div class="day-timeline-wrapper">`;
-        dayData.events.forEach(evt => {
-            const meta = TYPE_META[evt.type] || TYPE_META.info;
-            const mapHref = getPlaceMapHref(evt);
-            const mapBtnHTML = mapHref
-                ? `<a href="${mapHref}" target="_blank" rel="noopener" class="btn-map-link">
-                        <i class="fa-solid fa-diamond-turn-right"></i> Chỉ Đường Google Maps
-                   </a>`
-                : '';
-            const costPillHTML = evt.cost
-                ? `<span class="node-cost-pill"><i class="fa-solid fa-coins"></i> ${formatVnd(evt.cost)}</span>`
-                : '';
-            const tipHTML = evt.tip
-                ? `<div class="node-tip-callout"><i class="fa-solid fa-lightbulb"></i> <span>${evt.tip}</span></div>`
-                : '';
-
-            html += `
-                <div class="timeline-node type-${evt.type || 'info'}">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card glass-card">
-                        <div class="node-header">
-                            <span class="node-time"><i class="fa-regular fa-clock"></i> ${evt.time}</span>
-                            <div class="node-header-right">
-                                ${costPillHTML}
-                                <span class="node-tag tag-${evt.type || 'info'}"><i class="fa-solid ${meta.icon}"></i> ${meta.label}</span>
-                            </div>
-                        </div>
-                        <h3 class="node-title">${evt.title}</h3>
-                        <div class="node-location"><i class="fa-solid fa-location-dot"></i> ${evt.location}</div>
-                        <p class="node-notes">${evt.notes}</p>
-                        ${tipHTML}
-                        ${mapBtnHTML}
-                    </div>
-                </div>
-            `;
-        });
-        html += `</div>`;
-        timelineContainer.innerHTML = html;
+        if (currentViewMode === 'storyboard') {
+            renderDayStoryboard(dayNum);
+        } else {
+            renderDayList(dayNum);
+        }
     }
 
     function selectItineraryTab(dayKey) {
         dayTabBtns.forEach(b => {
             b.classList.toggle('active', b.getAttribute('data-day') === String(dayKey));
         });
-        renderDayTimeline(dayKey);
+        renderDayView(dayKey);
     }
 
     dayTabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             selectItineraryTab(btn.getAttribute('data-day'));
+        });
+    });
+
+    viewToggleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            currentViewMode = btn.getAttribute('data-view');
+            viewToggleBtns.forEach(b => b.classList.toggle('active', b === btn));
+            renderDayView(currentDayKey);
         });
     });
 
@@ -511,13 +891,13 @@ document.addEventListener('DOMContentLoaded', () => {
         el.addEventListener('click', () => selectItineraryTab('maps'));
     });
 
-    renderDayTimeline(1);
+    renderDayView(1);
 
     // --- 6. REAL-LIFE TIPS RENDERER ---
     const tipsGrid = document.getElementById('tips-grid');
     if (tipsGrid && dalatData.tips) {
         tipsGrid.innerHTML = dalatData.tips.map(t => `
-            <article class="tip-card glass-card">
+            <article class="tip-card postcard-box">
                 <div class="tip-card-top">
                     <span class="tip-icon-circle"><i class="fa-solid ${t.icon}"></i></span>
                     <span class="tip-badge">${t.badge}</span>
@@ -556,7 +936,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <strong>${exp.name}</strong>
                         <div class="expense-sub-badges">${estBadge}${optBadge}</div>
                     </td>
-                    <td><span class="day-chip day-chip-${exp.day.toLowerCase().replace(/\s+/g, '')}">${exp.day}</span></td>
+                    <td><span class="day-chip">${exp.day}</span></td>
                     <td class="text-muted">${exp.note}${mapLink}</td>
                     <td class="expense-cost">${formatVnd(exp.cost)}</td>
                 </tr>
@@ -718,11 +1098,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Global keyboard handler (scoped safely between Lightbox & Stop Modal)
     document.addEventListener('keydown', (e) => {
-        if (!lightboxModal || !lightboxModal.classList.contains('active')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') stepLightbox(-1);
-        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (lightboxModal && lightboxModal.classList.contains('active')) {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+            return;
+        }
+        if (stopModal && stopModal.classList.contains('active')) {
+            if (e.key === 'Escape') closeStopModal();
+            if (e.key === 'ArrowLeft' && modalEventIdx > 0) {
+                modalEventIdx -= 1;
+                renderStopModalContent();
+            }
+            if (e.key === 'ArrowRight') {
+                const dayObj = dalatData.days[modalDayNum - 1];
+                if (dayObj && modalEventIdx < dayObj.events.length - 1) {
+                    modalEventIdx += 1;
+                    renderStopModalContent();
+                }
+            }
+        }
     });
 
     renderGallery('all');
